@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
@@ -39,7 +39,7 @@ export function SettingsClient() {
     queryFn: () => fetch("/api/settings").then((r) => r.json()),
   });
 
-  const { register, handleSubmit, reset, formState: { isSubmitting, isDirty } } = useForm<SettingsInput>({
+  const { register, handleSubmit, reset, control, formState: { isSubmitting, isDirty } } = useForm<SettingsInput>({
     resolver: zodResolver(settingsSchema),
   });
 
@@ -97,20 +97,30 @@ export function SettingsClient() {
               <Input {...register("venue")} placeholder="e.g. Grand Ballroom, City Hotel" />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>Primary Color</Label>
-                <div className="flex gap-2">
-                  <Input type="color" className="h-10 w-14 p-1 cursor-pointer" {...register("primaryColor")} />
-                  <Input {...register("primaryColor")} className="font-mono" />
+              {(["primaryColor", "accentColor"] as const).map((name) => (
+                <div key={name} className="space-y-2">
+                  <Label>{name === "primaryColor" ? "Primary Color" : "Accent Color"}</Label>
+                  <Controller
+                    control={control}
+                    name={name}
+                    render={({ field }) => (
+                      <div className="flex gap-2">
+                        <Input
+                          type="color"
+                          className="h-10 w-14 p-1 cursor-pointer"
+                          value={field.value}
+                          onChange={(e) => field.onChange(e.target.value)}
+                        />
+                        <Input
+                          className="font-mono"
+                          value={field.value}
+                          onChange={(e) => field.onChange(e.target.value)}
+                        />
+                      </div>
+                    )}
+                  />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <Label>Accent Color</Label>
-                <div className="flex gap-2">
-                  <Input type="color" className="h-10 w-14 p-1 cursor-pointer" {...register("accentColor")} />
-                  <Input {...register("accentColor")} className="font-mono" />
-                </div>
-              </div>
+              ))}
             </div>
             <div className="space-y-2">
               <Label>Badge Font Size (px)</Label>

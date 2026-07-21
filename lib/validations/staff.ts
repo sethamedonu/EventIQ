@@ -23,7 +23,7 @@ export const signupTokenSchema = z.object({
     .min(8, "Token must be at least 8 characters")
     .max(64)
     .regex(/^[a-zA-Z0-9_-]+$/, "Token must be alphanumeric"),
-  maxUses: z.number().int().min(1).max(100).default(1),
+  maxUses: z.coerce.number().int().min(1).max(100).default(1),
 });
 
 export type CreateStaffInput = z.infer<typeof createStaffSchema>;

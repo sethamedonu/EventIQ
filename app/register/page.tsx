@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RegisterForm } from "@/components/forms/register-form";
 import { getEventSettings } from "@/lib/services/settings";
+import { PublicNav } from "@/components/layout/public-nav";
 
 export const metadata: Metadata = { title: "Register" };
 
@@ -8,7 +9,9 @@ export default async function RegisterPage() {
   const settings = await getEventSettings();
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/10 flex items-center justify-center px-4 py-12">
+    <>
+      <PublicNav eventName={settings.eventName} />
+      <main className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/10 flex items-center justify-center px-4 pt-24 pb-12">
       <div className="w-full max-w-lg">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold">{settings.eventName}</h1>
@@ -32,5 +35,6 @@ export default async function RegisterPage() {
         )}
       </div>
     </main>
+    </>
   );
 }

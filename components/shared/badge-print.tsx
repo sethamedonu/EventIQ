@@ -70,7 +70,7 @@ export function BadgePrint({ participant, settings }: BadgePrintProps) {
 
           {settings.showQr && (
             <QRCodeSVG
-              value={participant.registrationNumber}
+              value={`${process.env.NEXT_PUBLIC_APP_URL}/check-in?q=${encodeURIComponent(participant.registrationNumber)}`}
               size={100}
               fgColor={settings.primaryColor}
             />

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, CheckCircle2, Clock, Printer, ArrowRight } from "lucide-react";
@@ -30,7 +31,8 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 export function CheckInClient() {
-  const [query, setQuery] = useState("");
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const qc = useQueryClient();
   const debounced = useDebounced(query, 200);
 

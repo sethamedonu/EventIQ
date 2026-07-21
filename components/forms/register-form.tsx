@@ -23,6 +23,7 @@ export function RegisterForm({ eventName }: RegisterFormProps) {
     handleSubmit,
     formState: { errors, isSubmitting },
     setError,
+    reset,
   } = useForm<RegisterParticipantInput>({
     resolver: zodResolver(registerParticipantSchema),
   });
@@ -63,6 +64,9 @@ export function RegisterForm({ eventName }: RegisterFormProps) {
         <p className="mt-4 text-sm text-muted-foreground">
           Please save your registration number. You will need it to check in at the event.
         </p>
+        <Button className="mt-6 w-full" variant="outline" onClick={() => { setSuccess(null); reset(); }}>
+          Register Another Person
+        </Button>
       </motion.div>
     );
   }
